@@ -1,0 +1,6 @@
+fastapi==0.115.7
+uvicorn==0.30.6
+pydantic==2.9.2
+pydantic-core==2.23.4
+starlette==0.41.2
+pytest==8.3.3

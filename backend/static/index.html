@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CodeBreacher</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="scanlines"></div>
+    <div class="app">
+      <header class="hero">
+        <div class="brand">
+          <div class="logo">CB</div>
+          <div>
+            <h1>CodeBreacher</h1>
+            <p class="tagline">Cypherpunk security hardening for modern codebases.</p>
+          </div>
+        </div>
+        <div class="status">
+          <span class="pill">Local-first</span>
+          <span class="pill">Function Chain Scanner</span>
+          <span class="pill">Live Test Planner</span>
+        </div>
+      </header>
+
+      <main class="grid">
+        <section class="panel">
+          <h2>Target</h2>
+          <p class="muted">Choose a GitHub repo or a local folder. For local analysis, CodeBreacher reads files directly from disk.</p>
+
+          <div class="toggle">
+            <label class="toggle-option">
+              <input type="radio" name="source" value="local_path" checked />
+              <span>Local Folder</span>
+            </label>
+            <label class="toggle-option">
+              <input type="radio" name="source" value="github_url" />
+              <span>GitHub Repo</span>
+            </label>
+          </div>
+
+          <form id="analyze-form" class="form">
+            <label class="field">
+              <span>Local Path</span>
+              <input id="local-path" type="text" placeholder="/Users/you/project" />
+            </label>
+
+            <label class="field">
+              <span>GitHub URL</span>
+              <input id="github-url" type="text" placeholder="https://github.com/org/repo" />
+            </label>
+
+            <label class="field checkbox">
+              <input id="enable-live" type="checkbox" />
+              <span>Enable live test harness (requires safe runtime setup)</span>
+            </label>
+
+            <button class="primary" type="submit">Analyze Codebase</button>
+          </form>
+
+          <div class="panel-note">
+            <strong>Tip:</strong> For private repos, clone locally and point CodeBreacher to the folder.
+          </div>
+        </section>
+
+        <section class="panel results">
+          <div class="results-header">
+            <h2>Intel Feed</h2>
+            <div id="status-pill" class="pill">Idle</div>
+          </div>
+
+          <div id="summary" class="summary"></div>
+
+          <div class="stack">
+            <div class="card">
+              <h3>Plan of Action</h3>
+              <ol id="plan"></ol>
+            </div>
+            <div class="card">
+              <h3>Findings</h3>
+              <div id="findings"></div>
+            </div>
+            <div class="card">
+              <h3>Function Chains</h3>
+              <div id="chains"></div>
+            </div>
+            <div class="card">
+              <h3>Taint Flow Traces</h3>
+              <div id="taint-flows"></div>
+            </div>
+            <div class="card">
+              <h3>Test Matrix</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Target</th>
+                      <th>Category</th>
+                      <th>Payload</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tests"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card">
+              <h3>Recommendations</h3>
+              <ul id="recs"></ul>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
